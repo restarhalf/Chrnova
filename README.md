@@ -4,7 +4,6 @@
 
 **一款基于 Kotlin Multiplatform 的校园课程表应用,纯本地客户端**
 
-[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.4.0-7F52FF.svg)](https://kotlinlang.org)
 [![Compose Multiplatform](https://img.shields.io/badge/Compose--Multiplatform-1.11.1-4285F4.svg)](https://www.jetbrains.com/lp/compose-multiplatform/)
 
@@ -169,21 +168,6 @@ cd worker
 npm install
 npm run dev    # 本地开发
 npm run deploy # 部署到 Cloudflare
-```
-
----
-
-## 开源协议
-
-本项目采用 [GNU Affero General Public License v3.0](LICENSE) 开源协议。
-
-```
-Copyright (C) 2024 restarhalf
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU Affero General Public License as published
-by the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
 ```
 
 ---
