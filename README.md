@@ -1,188 +1,177 @@
+<a id="chrnova"></a>
+
 <div align="center">
 
-# Chrnova
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.webp" />
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/hero-light.webp" />
+  <img src="docs/assets/hero-light.webp" width="100%" alt="Chrnova — 轻盈如光，随手掌控你的校园每一天" />
+</picture>
 
-**一款基于 Kotlin Multiplatform 的校园课程表应用,纯本地客户端**
+<br />
 
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.4.0-7F52FF.svg)](https://kotlinlang.org)
-[![Compose Multiplatform](https://img.shields.io/badge/Compose--Multiplatform-1.11.1-4285F4.svg)](https://www.jetbrains.com/lp/compose-multiplatform/)
+**[前往官网下载](https://chrnova.restarhalf.dpdns.org/)** &nbsp;&nbsp;·&nbsp;&nbsp; **[iPhone 自签与自动续签教程](./iOS%E8%87%AA%E7%AD%BE%E4%B8%8E%E8%87%AA%E5%8A%A8%E7%BB%AD%E7%AD%BE%E6%95%99%E7%A8%8B.md)** &nbsp;&nbsp;·&nbsp;&nbsp; **[意见与反馈](https://github.com/restarhalf/Chrnova/issues)**
+
+<br />
 
 </div>
 
----
-
-## 功能特性
-
-### 课程管理
-
-- **智能课表** — 按周查看完整课程安排，支持单双周、调课
-- **今日概览** — 首页展示当天课程，一目了然
-- **课程编辑** — 自定义添加实验课，灵活调整课表
-
-### 考试与成绩
-
-- **考试安排** — 查看考试时间、地点、座位号
-- **成绩查询** — 学期成绩报告，绩点统计
-- **体测成绩** — 体育系统体测数据同步
-
-### 校园服务
-
-- **教务系统** — 一键登录教务系统同步数据
-- **体育系统** — 体测成绩、二维码展示
-- **选修学分** — 选修课程学分统计
-
-### 个性化
-
-- **自定义背景** — 上传背景图片，调整透明度
-- **课程颜色** — 为不同课程设置颜色标识
-- **多校区支持** — 支持金石滩校区等多校区配置
-
-### 其他功能
-
-- **课表提醒** — 课程/考试提醒通知
-- **日志系统** — 完整的应用日志记录
-- **应用更新** — 自动检查并更新应用
-- **匿名日活统计** — 每日启动上报一次本地随机设备标识（不含学号等个人信息），仅用于统计活跃设备数，详见应用内隐私政策
-
----
-
-## 技术架构
-
-```
-┌─────────────────────────────────────────────────────┐
-│                    UI Layer                         │
-│  Compose Multiplatform + Miuix Components           │
-├─────────────────────────────────────────────────────┤
-│                 Navigation Layer                    │
-│              Navigation3 (Jetpack)                  │
-├─────────────────────────────────────────────────────┤
-│                 ViewModel Layer                     │
-│        Koin DI + Lifecycle ViewModel                │
-├─────────────────────────────────────────────────────┤
-│                  Domain Layer                       │
-│          UseCases + Repository Interfaces           │
-├─────────────────────────────────────────────────────┤
-│                   Data Layer                        │
-│  Room Database + Ktor + Multiplatform Settings      │
-├─────────────────────────────────────────────────────┤
-│                  Platform Layer                     │
-│         Android / iOS (expect/actual)               │
-└─────────────────────────────────────────────────────┘
-```
-
----
-
-## 技术栈
-
-| 类别           | 技术                                     |
-|--------------|----------------------------------------|
-| **语言**       | Kotlin 2.4.0                           |
-| **UI框架**     | Compose Multiplatform 1.11.1           |
-| **UI组件**     | Miuix UI 0.9.3                         |
-| **导航**       | Navigation3 1.2.0-alpha05              |
-| **网络**       | Ktor 3.5.1                             |
-| **数据库**      | Room 3.0.0                             |
-| **DI**       | Koin 4.2.2                             |
-| **序列化**      | Kotlinx Serialization 1.11.0           |
-| **异步**       | Kotlinx Coroutines 1.11.0              |
-| **日期**       | Kotlinx DateTime 0.8.0                 |
-| **图片**       | Coil 3.5.0                             |
-| **加密**       | WhyCryptography 0.6.0                  |
-| **二维码**      | QRose 1.1.2                            |
-| **Markdown** | Multiplatform Markdown Renderer 0.43.0 |
-
----
-
-## 平台支持
-
-| 平台          | 最低版本                 | 状态  |
-|-------------|----------------------|-----|
-| **Android** | API 24 (Android 7.0) | 稳定  |
-| **iOS**     | iOS 16+              | 实验性 |
-
----
-
-## 项目结构
-
-```
-ChrnovaClient/
-├── composeApp/                    # 共享UI层 (KMP)
-│   └── src/
-│       ├── commonMain/           # 公共代码
-│       │   ├── kotlin/
-│       │   │   └── restarhalf/stellar/schedule/
-│       │   │       ├── core/     # 核心工具
-│       │   │       ├── data/     # 数据层
-│       │   │       ├── di/       # 依赖注入
-│       │   │       ├── domain/   # 领域层
-│       │   │       ├── platform/ # 平台抽象
-│       │   │       └── ui/       # UI层
-│       │   └── composeResources/ # 资源文件
-│       ├── androidMain/          # Android平台代码
-│       └── iosMain/              # iOS平台代码
-├── androidApp/                   # Android应用壳
-├── iosApp/                       # iOS应用壳
-├── worker/                       # Cloudflare Worker (后端)
-└── website/                      # 项目网站
-```
-
----
-
-## 快速开始
-
-### 环境要求
-
-- JDK 17+
-- Android Studio
-- Xcode 15+ (仅iOS开发)
-- Node.js 18+ (仅Worker开发)
-
-### 配置密钥
-
-在项目根目录创建 `local.properties` 文件：
-
-```properties
-SIGN_KEY=your_sign_key
-AES_KEY=your_aes_key_here
-PAPERS_BASE_URL=https://your-api-url.com
-```
-
-### 运行应用
-
-```bash
-# Android
-./gradlew :androidApp:assembleRelease
-
-# iOS
-# 使用 Xcode 打开 iosApp/iosApp.xcodeproj
-```
-
----
-
-## 后端服务
-
-项目包含一个 Cloudflare Worker 用于试卷共享管理：
-
-```bash
-cd worker
-npm install
-npm run dev    # 本地开发
-npm run deploy # 部署到 Cloudflare
-```
-
----
-
-## 致谢
-
-- [Compose Multiplatform](https://www.jetbrains.com/lp/compose-multiplatform/) — 跨平台UI框架
-- [miuix](https://github.com/yukonga/miuix) — 小米风格UI组件库
-- [Room3](https://developer.android.com/jetpack/androidx/releases/room3) — 本地数据库
-- [Ktor](https://ktor.io/) — 跨平台HTTP客户端
-
----
+## 界面一览
 
 <div align="center">
 
-**[回到顶部](#chrnova)**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/showcase-core-dark.webp" />
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/showcase-core-light.webp" />
+  <img src="docs/assets/showcase-core-light.webp" width="100%" alt="今日概览、智能课表、考务安排与学期成绩" />
+</picture>
+
+<br /><br />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/showcase-more-dark.webp" />
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/showcase-more-light.webp" />
+  <img src="docs/assets/showcase-more-light.webp" width="100%" alt="体育体测、试卷共享、桌面小组件与个性化设置" />
+</picture>
+
+</div>
+
+<br />
+
+## 桌面小组件
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/widgets-dark.webp" />
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/widgets-light.webp" />
+  <img src="docs/assets/widgets-light.webp" width="100%" alt="Chrnova 桌面小组件：下节课精简卡、今日课程列表、今明双栏对比" />
+</picture>
+
+</div>
+
+<br />
+
+## 核心亮点
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/bento-dark.webp" />
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/bento-light.webp" />
+  <img src="docs/assets/bento-light.webp" width="100%" alt="Chrnova 核心特性：液态玻璃、灵动岛与超级岛、自动勿扰、后台推送、教务抢课与校园服务" />
+</picture>
+
+</div>
+
+<br />
+
+## 功能全景
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/features-dark.webp" />
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/features-light.webp" />
+  <img src="docs/assets/features-light.webp" width="100%" alt="Chrnova 功能全景：课表、提醒、小组件、考务成绩、抢课、体测与校园服务" />
+</picture>
+
+</div>
+
+<br />
+
+## 支持平台
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/platforms-dark.webp" />
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/platforms-light.webp" />
+  <img src="docs/assets/platforms-light.webp" width="100%" alt="支持平台：Android 9.0+、iPhone / iPad iOS 18.0+、HarmonyOS NEXT" />
+</picture>
+
+<br />
+
+**[Android 前往官网下载](https://chrnova.restarhalf.dpdns.org/)** &nbsp;&nbsp;·&nbsp;&nbsp; **[iPhone / iPad 自签与自动续签教程](./iOS%E8%87%AA%E7%AD%BE%E4%B8%8E%E8%87%AA%E5%8A%A8%E7%BB%AD%E7%AD%BE%E6%95%99%E7%A8%8B.md)**
+
+</div>
+
+<br />
+
+## 隐私与本地优先
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/privacy-dark.webp" />
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/privacy-light.webp" />
+  <img src="docs/assets/privacy-light.webp" width="100%" alt="隐私与本地优先：纯本地存储、按需直连同步、匿名活跃统计" />
+</picture>
+
+</div>
+
+<br />
+
+## 常见问题
+
+<details>
+<summary><strong>iPhone 没有上架 App Store，怎么安装？会 7 天过期吗？</strong></summary>
+
+<br />
+
+使用普通免费 Apple ID 搭配 **SideStore** 即可自签安装；配置完成后手机在 Wi-Fi 下自动续签，不会出现 7 天过期无法打开的情况。仅首次安装需要借用一次电脑，完整图文步骤见 [iOS 自签与自动续签教程](./iOS%E8%87%AA%E7%AD%BE%E4%B8%8E%E8%87%AA%E5%8A%A8%E7%BB%AD%E7%AD%BE%E6%95%99%E7%A8%8B.md)。
+
+</details>
+
+<details>
+<summary><strong>小米手机如何获得完整的「超级岛」课程提醒体验？</strong></summary>
+
+<br />
+
+在支持焦点通知与超级岛的 HyperOS 机型上，前往「设置 → 提醒设置」开启超级岛提醒即可，并支持一键测试预览效果。如需防止焦点通知被系统云端服务降级为普通通知，可按设置内引导启用可选的 Shizuku 增强通道。
+
+</details>
+
+<details>
+<summary><strong>可以把课表导入系统日历或导出备份吗？</strong></summary>
+
+<br />
+
+可以。设置中支持一键导出标准 `.ics` 日历文件（直接导入苹果日历、安卓日历等任意日程应用），也支持导出 `.csv` 表格进行本地备份。
+
+</details>
+
+<details>
+<summary><strong>遇到问题或有建议怎么反馈？</strong></summary>
+
+<br />
+
+欢迎前往 [Issues 页面](https://github.com/restarhalf/Chrnova/issues) 提交问题或建议，也可以在应用「设置 → 关于」中加入交流群一起讨论。
+
+</details>
+
+<br />
+
+## 支持作者
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/sponsor-dark.webp" />
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/sponsor-light.webp" />
+  <img src="docs/assets/sponsor-light.webp" width="100%" alt="支持作者：微信赞赏与支付宝赞赏码" />
+</picture>
+
+</div>
+
+<br />
+
+<div align="center">
+
+<sub><b>Chrnova</b> · 愿每一节早八都从容不迫，每一份努力都有回响</sub>
+
+<br />
+
+[前往官网下载](https://chrnova.restarhalf.dpdns.org/) &nbsp;·&nbsp; [iOS 安装教程](./iOS%E8%87%AA%E7%AD%BE%E4%B8%8E%E8%87%AA%E5%8A%A8%E7%BB%AD%E7%AD%BE%E6%95%99%E7%A8%8B.md) &nbsp;·&nbsp; [问题反馈](https://github.com/restarhalf/Chrnova/issues) &nbsp;·&nbsp; [回到顶部](#chrnova)
 
 </div>
