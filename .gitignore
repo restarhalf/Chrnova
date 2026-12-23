@@ -23,4 +23,5 @@ node_modules/
 **/profile/
 dlnusche.jks
 example/
-docs/
+docs/*
+!docs/assets/
